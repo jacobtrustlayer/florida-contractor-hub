@@ -1,0 +1,1632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Florida Contractor Hub — Built for the Trades</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #F4600C;
+    --orange-light: #FF8040;
+    --navy: #0B1F3A;
+    --navy-mid: #122844;
+    --steel: #1E3A5F;
+    --concrete: #C8C4BD;
+    --cream: #F5F0E8;
+    --white: #FFFFFF;
+    --yellow: #FFD138;
+    --text-dim: #7A8899;
+    --border: rgba(255,255,255,0.08);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* Noise texture overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    height: 68px;
+    background: rgba(11,31,58,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    letter-spacing: 2px;
+    color: var(--white);
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--orange); }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--concrete);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--orange); }
+
+  .nav-cta {
+    background: var(--orange);
+    color: var(--white) !important;
+    padding: 8px 20px;
+    border-radius: 3px;
+    font-weight: 700 !important;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding-top: 68px;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(135deg, rgba(11,31,58,0.95) 50%, rgba(18,40,68,0.7) 100%),
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 40px,
+        rgba(255,255,255,0.015) 40px,
+        rgba(255,255,255,0.015) 41px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 40px,
+        rgba(255,255,255,0.015) 40px,
+        rgba(255,255,255,0.015) 41px
+      );
+  }
+
+  .hero-accent {
+    position: absolute;
+    right: -80px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(244,96,12,0.2) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    padding: 80px 0 80px 80px;
+    animation: fadeUp 0.9s ease both;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(244,96,12,0.15);
+    border: 1px solid rgba(244,96,12,0.4);
+    color: var(--orange-light);
+    font-family: 'Courier Prime', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 2px;
+    margin-bottom: 28px;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 8px; height: 8px;
+    background: var(--orange);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(64px, 8vw, 110px);
+    line-height: 0.92;
+    letter-spacing: 2px;
+    margin-bottom: 24px;
+  }
+
+  .hero h1 .accent { color: var(--orange); }
+  .hero h1 .state { 
+    color: var(--yellow);
+    -webkit-text-stroke: 1px var(--yellow);
+  }
+
+  .hero-sub {
+    font-size: 17px;
+    color: var(--concrete);
+    line-height: 1.7;
+    max-width: 480px;
+    margin-bottom: 40px;
+    font-weight: 300;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--orange);
+    color: white;
+    padding: 16px 36px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover { background: var(--orange-light); transform: translateY(-2px); }
+
+  .btn-outline {
+    background: transparent;
+    color: white;
+    padding: 16px 36px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 3px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+    display: inline-block;
+  }
+
+  .btn-outline:hover { border-color: var(--orange); color: var(--orange); }
+
+  .hero-stats {
+    position: relative;
+    padding: 80px 60px 80px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 24px;
+    animation: fadeUp 0.9s 0.2s ease both;
+  }
+
+  .stat-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--orange);
+    padding: 24px 28px;
+    border-radius: 4px;
+    transition: all 0.2s;
+  }
+
+  .stat-card:hover { background: rgba(255,255,255,0.07); transform: translateX(4px); }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    line-height: 1;
+    color: var(--orange);
+    letter-spacing: 2px;
+  }
+
+  .stat-label {
+    font-size: 13px;
+    color: var(--concrete);
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    margin-top: 4px;
+  }
+
+  /* ─── TICKER ─── */
+  .ticker {
+    background: var(--orange);
+    padding: 12px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .ticker-inner {
+    display: inline-flex;
+    gap: 60px;
+    animation: scroll 40s linear infinite;
+  }
+
+  .ticker-item {
+    font-family: 'Courier Prime', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .ticker-dot {
+    color: rgba(255,255,255,0.5);
+    margin-right: 60px;
+  }
+
+  @keyframes scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ─── SECTIONS ─── */
+  section { padding: 90px 80px; }
+
+  .section-label {
+    font-family: 'Courier Prime', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(42px, 5vw, 72px);
+    letter-spacing: 2px;
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+
+  .section-sub {
+    font-size: 16px;
+    color: var(--concrete);
+    font-weight: 300;
+    max-width: 540px;
+    line-height: 1.7;
+    margin-bottom: 52px;
+  }
+
+  /* ─── EVENTS ─── */
+  #events { background: var(--navy-mid); }
+
+  .events-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 24px;
+  }
+
+  .event-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    transition: all 0.3s;
+    position: relative;
+  }
+
+  .event-card:hover { 
+    background: rgba(255,255,255,0.06);
+    transform: translateY(-4px);
+    border-color: rgba(244,96,12,0.3);
+  }
+
+  .event-tag {
+    position: absolute;
+    top: 16px; right: 16px;
+    font-family: 'Courier Prime', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 2px;
+  }
+
+  .tag-trade { background: rgba(244,96,12,0.2); color: var(--orange-light); border: 1px solid rgba(244,96,12,0.3); }
+  .tag-edu { background: rgba(255,209,56,0.15); color: var(--yellow); border: 1px solid rgba(255,209,56,0.3); }
+  .tag-net { background: rgba(30,58,95,0.8); color: #7BBFFF; border: 1px solid rgba(123,191,255,0.3); }
+  .tag-code { background: rgba(80,200,120,0.15); color: #6FCF97; border: 1px solid rgba(111,207,151,0.3); }
+
+  .event-date-block {
+    background: var(--orange);
+    padding: 16px 20px;
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  .event-month {
+    font-family: 'Courier Prime', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    opacity: 0.8;
+  }
+
+  .event-day {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 38px;
+    line-height: 1;
+    letter-spacing: 1px;
+  }
+
+  .event-year {
+    font-size: 12px;
+    opacity: 0.7;
+    font-weight: 600;
+  }
+
+  .event-body { padding: 20px; }
+
+  .event-name {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+
+  .event-location {
+    font-size: 12px;
+    color: var(--concrete);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .event-desc {
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+
+  .event-link {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--orange);
+    text-decoration: none;
+  }
+
+  .event-link:hover { text-decoration: underline; }
+
+  /* ─── RESOURCES ─── */
+  #resources { background: var(--navy); }
+
+  .resources-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+  }
+
+  .resource-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 28px;
+    transition: all 0.3s;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+
+  .resource-card:hover { 
+    background: rgba(255,255,255,0.06);
+    border-color: rgba(244,96,12,0.4);
+    transform: translateY(-3px);
+  }
+
+  .resource-icon {
+    font-size: 32px;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .resource-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .resource-desc {
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.6;
+  }
+
+  /* ─── ASSOCIATIONS ─── */
+  #associations { background: var(--navy-mid); }
+
+  .assoc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+  }
+
+  .assoc-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 28px;
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    transition: all 0.25s;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .assoc-card:hover {
+    background: rgba(255,255,255,0.06);
+    border-color: rgba(244,96,12,0.3);
+  }
+
+  .assoc-abbr {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: var(--orange);
+    letter-spacing: 1px;
+    min-width: 56px;
+    line-height: 1;
+  }
+
+  .assoc-name {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .assoc-desc {
+    font-size: 12px;
+    color: var(--text-dim);
+    line-height: 1.6;
+  }
+
+  /* ─── LICENSING ─── */
+  #licensing { background: var(--steel); position: relative; overflow: hidden; }
+
+  #licensing::before {
+    content: 'LICENSE';
+    position: absolute;
+    right: -40px; top: 50%;
+    transform: translateY(-50%) rotate(90deg);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 200px;
+    letter-spacing: 10px;
+    color: rgba(255,255,255,0.03);
+    pointer-events: none;
+  }
+
+  .lic-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+
+  .lic-item {
+    padding: 28px;
+    background: rgba(0,0,0,0.2);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 6px;
+  }
+
+  .lic-step {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: var(--orange);
+    opacity: 0.4;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .lic-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .lic-desc {
+    font-size: 13px;
+    color: var(--concrete);
+    line-height: 1.7;
+  }
+
+  /* ─── TRAINING ─── */
+  #training { background: var(--navy); }
+
+  .training-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+  }
+
+  .training-table th {
+    font-family: 'Courier Prime', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    padding: 14px 20px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .training-table td {
+    padding: 16px 20px;
+    font-size: 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    vertical-align: middle;
+  }
+
+  .training-table tr:hover td { background: rgba(255,255,255,0.03); }
+
+  .td-provider { font-weight: 600; }
+  .td-type { 
+    font-family: 'Courier Prime', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--orange-light);
+    text-transform: uppercase;
+  }
+  .td-cost { color: var(--yellow); font-weight: 600; }
+  .td-link a {
+    color: var(--orange);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* ─── JOBS / BIDS ─── */
+  #bids { background: var(--navy-mid); }
+
+  .bid-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .bid-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 24px;
+    transition: all 0.2s;
+  }
+
+  .bid-card:hover { background: rgba(255,255,255,0.055); border-color: rgba(244,96,12,0.25); }
+
+  .bid-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 10px;
+  }
+
+  .bid-title { font-size: 15px; font-weight: 700; max-width: 70%; }
+
+  .bid-value {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    color: var(--yellow);
+    letter-spacing: 1px;
+  }
+
+  .bid-meta { font-size: 12px; color: var(--text-dim); margin-bottom: 10px; }
+
+  .bid-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+
+  .bid-tag {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    background: rgba(244,96,12,0.12);
+    color: var(--orange-light);
+    border: 1px solid rgba(244,96,12,0.2);
+  }
+
+  /* ─── NEWS ─── */
+  #news { background: var(--navy); }
+
+  .news-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 24px;
+  }
+
+  .news-featured {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    transition: all 0.2s;
+  }
+
+  .news-featured:hover { border-color: rgba(244,96,12,0.3); }
+
+  .news-featured-img {
+    height: 220px;
+    background: linear-gradient(135deg, var(--steel) 0%, var(--navy-mid) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .news-featured-img::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 50%, rgba(11,31,58,0.9));
+  }
+
+  .news-body { padding: 24px; }
+
+  .news-cat {
+    font-family: 'Courier Prime', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--orange);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .news-headline {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 10px;
+  }
+
+  .news-excerpt {
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+
+  .news-date { font-size: 12px; color: var(--text-dim); }
+
+  .news-list { display: flex; flex-direction: column; gap: 12px; }
+
+  .news-item {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 16px 20px;
+    transition: all 0.2s;
+  }
+
+  .news-item:hover { background: rgba(255,255,255,0.055); border-color: rgba(244,96,12,0.2); }
+
+  .news-item-cat { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--orange); font-family: 'Courier Prime', monospace; margin-bottom: 4px; }
+  .news-item-title { font-size: 13px; font-weight: 600; line-height: 1.4; margin-bottom: 4px; }
+  .news-item-date { font-size: 11px; color: var(--text-dim); }
+
+  /* ─── NEWSLETTER ─── */
+  #newsletter {
+    background: var(--orange);
+    text-align: center;
+    padding: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #newsletter::before {
+    content: 'SIGN UP';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 300px;
+    letter-spacing: 20px;
+    color: rgba(255,255,255,0.06);
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  #newsletter .section-label { color: rgba(255,255,255,0.7); }
+  #newsletter .section-title { color: white; margin-bottom: 12px; }
+  #newsletter .section-sub { color: rgba(255,255,255,0.8); margin-bottom: 36px; max-width: 480px; margin-left: auto; margin-right: auto; }
+
+  .nl-form {
+    display: flex;
+    max-width: 480px;
+    margin: 0 auto;
+    gap: 0;
+    position: relative;
+  }
+
+  .nl-input {
+    flex: 1;
+    padding: 16px 20px;
+    background: rgba(255,255,255,0.2);
+    border: 2px solid rgba(255,255,255,0.4);
+    border-right: none;
+    border-radius: 3px 0 0 3px;
+    color: white;
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    outline: none;
+  }
+
+  .nl-input::placeholder { color: rgba(255,255,255,0.6); }
+  .nl-input:focus { border-color: white; background: rgba(255,255,255,0.25); }
+
+  .nl-btn {
+    background: var(--navy);
+    color: white;
+    border: none;
+    padding: 16px 28px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border-radius: 0 3px 3px 0;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: background 0.2s;
+  }
+
+  .nl-btn:hover { background: var(--steel); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #060F1E;
+    padding: 60px 80px 30px;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 48px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .footer-brand-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+  }
+
+  .footer-brand-logo span { color: var(--orange); }
+
+  .footer-tagline {
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+
+  .footer-col-title {
+    font-family: 'Courier Prime', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 16px;
+  }
+
+  .footer-links { list-style: none; }
+
+  .footer-links li { margin-bottom: 10px; }
+
+  .footer-links a {
+    font-size: 13px;
+    color: var(--text-dim);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--white); }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* ─── SEARCH BAR ─── */
+  .search-bar {
+    display: flex;
+    align-items: center;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 14px 20px;
+    gap: 12px;
+    max-width: 600px;
+    margin-bottom: 40px;
+    transition: border-color 0.2s;
+  }
+
+  .search-bar:focus-within { border-color: var(--orange); }
+
+  .search-bar input {
+    flex: 1;
+    background: none;
+    border: none;
+    outline: none;
+    color: white;
+    font-size: 15px;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .search-bar input::placeholder { color: var(--text-dim); }
+
+  .search-icon { color: var(--text-dim); font-size: 18px; }
+
+  .filter-pills {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 32px;
+  }
+
+  .pill {
+    padding: 6px 18px;
+    border-radius: 40px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    color: var(--concrete);
+    background: transparent;
+    transition: all 0.2s;
+  }
+
+  .pill:hover, .pill.active { 
+    background: var(--orange);
+    color: white;
+    border-color: var(--orange);
+  }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--orange), transparent);
+    margin: 0 80px;
+    opacity: 0.3;
+  }
+
+  /* ─── MOBILE ─── */
+  @media (max-width: 900px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    section { padding: 60px 24px; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-stats { display: none; }
+    .hero-content { padding: 60px 24px; }
+    .lic-grid, .bid-grid, .news-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .footer-bottom { flex-direction: column; gap: 12px; }
+    footer { padding: 40px 24px 24px; }
+    .divider { margin: 0 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#"><span>FL</span> CONTRACTOR HUB</a>
+  <ul class="nav-links">
+    <li><a href="#events">Events</a></li>
+    <li><a href="#resources">Resources</a></li>
+    <li><a href="#associations">Associations</a></li>
+    <li><a href="#licensing">Licensing</a></li>
+    <li><a href="#training">Training</a></li>
+    <li><a href="#bids">Bids & Jobs</a></li>
+    <li><a href="#news">News</a></li>
+    <li><a href="#newsletter" class="nav-cta">Join Free</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-accent"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">🔨 Florida's #1 Contractor Resource</div>
+    <h1>
+      BUILT FOR<br>
+      <span class="accent">THE</span><br>
+      <span class="state">SUNSHINE</span><br>
+      TRADES
+    </h1>
+    <p class="hero-sub">
+      Everything Florida's GCs and specialty contractors need, in one place. Events, licensing resources, bid boards, associations, training, and industry news.
+    </p>
+    <div class="hero-actions">
+      <a href="#events" class="btn-primary">Browse Events</a>
+      <a href="#bids" class="btn-outline">View Open Bids</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-card">
+      <div class="stat-num">240+</div>
+      <div class="stat-label">Upcoming Florida Events in 2025</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">67</div>
+      <div class="stat-label">Counties Covered Statewide</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">12K+</div>
+      <div class="stat-label">Licensed GCs in the State</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">$48B</div>
+      <div class="stat-label">FL Construction Market Size</div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-inner">
+    <span class="ticker-item">Florida Building Code Updates 2025</span><span class="ticker-dot">///</span>
+    <span class="ticker-item">AIA Florida Conference — Orlando, Apr 2025</span><span class="ticker-dot">///</span>
+    <span class="ticker-item">Hurricane Compliance Deadline — June 1</span><span class="ticker-dot">///</span>
+    <span class="ticker-item">DBPR License Renewal Window Open</span><span class="ticker-dot">///</span>
+    <span class="ticker-item">Sunbelt Builders Show — Tampa, Oct 2025</span><span class="ticker-dot">///</span>
+    <span class="ticker-item">Florida Building Code Updates 2025</span><span class="ticker-dot">///</span>
+    <span class="ticker-item">AIA Florida Conference — Orlando, Apr 2025</span><span class="ticker-dot">///</span>
+    <span class="ticker-item">Hurricane Compliance Deadline — June 1</span><span class="ticker-dot">///</span>
+    <span class="ticker-item">DBPR License Renewal Window Open</span><span class="ticker-dot">///</span>
+    <span class="ticker-item">Sunbelt Builders Show — Tampa, Oct 2025</span><span class="ticker-dot">///</span>
+  </div>
+</div>
+
+<!-- EVENTS -->
+<section id="events" class="fade-up">
+  <div class="section-label">// 2025 Calendar</div>
+  <h2 class="section-title">EVENTS &amp; TRADE SHOWS</h2>
+  <p class="section-sub">Trade shows, expos, networking nights, continuing ed summits, and more, curated for Florida's construction community.</p>
+
+  <div class="search-bar">
+    <span class="search-icon">🔍</span>
+    <input type="text" placeholder="Search events by name, city, or type...">
+  </div>
+
+  <div class="filter-pills">
+    <button class="pill active">All Events</button>
+    <button class="pill">Trade Shows</button>
+    <button class="pill">Continuing Ed</button>
+    <button class="pill">Networking</button>
+    <button class="pill">Code Updates</button>
+    <button class="pill">Miami-Dade</button>
+    <button class="pill">Tampa Bay</button>
+    <button class="pill">Orlando</button>
+    <button class="pill">Jacksonville</button>
+  </div>
+
+  <div class="events-grid">
+
+    <div class="event-card">
+      <span class="event-tag tag-trade">Trade Show</span>
+      <div class="event-date-block">
+        <span class="event-month">APR</span>
+        <span class="event-day">08</span>
+        <span class="event-year">'25</span>
+      </div>
+      <div class="event-body">
+        <div class="event-name">AIA Florida Annual Conference</div>
+        <div class="event-location">📍 Orlando Convention Center, Orlando</div>
+        <div class="event-desc">The premier architectural and construction gathering in the Southeast. CEU sessions, product expos, and networking with 3,000+ attendees.</div>
+        <a href="#" class="event-link">Register →</a>
+      </div>
+    </div>
+
+    <div class="event-card">
+      <span class="event-tag tag-edu">Continuing Ed</span>
+      <div class="event-date-block" style="background:#1E3A5F;">
+        <span class="event-month">APR</span>
+        <span class="event-day">15</span>
+        <span class="event-year">'25</span>
+      </div>
+      <div class="event-body">
+        <div class="event-name">FL Building Code 8th Edition Boot Camp</div>
+        <div class="event-location">📍 Hilton Miami Downtown, Miami</div>
+        <div class="event-desc">Full-day intensive on the new 8th Edition Florida Building Code. Required CEUs for licensed GCs. Limited seating — 6 CE hours awarded.</div>
+        <a href="#" class="event-link">Register →</a>
+      </div>
+    </div>
+
+    <div class="event-card">
+      <span class="event-tag tag-net">Networking</span>
+      <div class="event-date-block" style="background:#0B6E4F;">
+        <span class="event-month">MAY</span>
+        <span class="event-day">01</span>
+        <span class="event-year">'25</span>
+      </div>
+      <div class="event-body">
+        <div class="event-name">AGC Florida Spring Mixer</div>
+        <div class="event-location">📍 Armature Works, Tampa</div>
+        <div class="event-desc">Associated General Contractors of Florida's biggest spring networking event. Meet GCs, subs, suppliers, and owners from across the state.</div>
+        <a href="#" class="event-link">RSVP →</a>
+      </div>
+    </div>
+
+    <div class="event-card">
+      <span class="event-tag tag-trade">Trade Show</span>
+      <div class="event-date-block">
+        <span class="event-month">OCT</span>
+        <span class="event-day">14</span>
+        <span class="event-year">'25</span>
+      </div>
+      <div class="event-body">
+        <div class="event-name">Sunbelt Builders Show</div>
+        <div class="event-location">📍 Tampa Convention Center, Tampa</div>
+        <div class="event-desc">Florida's largest residential construction trade show. 400+ exhibitors, product demos, and free education sessions for builders and remodelers.</div>
+        <a href="#" class="event-link">Info →</a>
+      </div>
+    </div>
+
+    <div class="event-card">
+      <span class="event-tag tag-code">Code Update</span>
+      <div class="event-date-block" style="background:#5B2D8E;">
+        <span class="event-month">MAY</span>
+        <span class="event-day">20</span>
+        <span class="event-year">'25</span>
+      </div>
+      <div class="event-body">
+        <div class="event-name">Florida Roofing & Sheet Metal Expo</div>
+        <div class="event-location">📍 Orange County CC, Orlando</div>
+        <div class="event-desc">Post-hurricane compliance sessions, new material showcases, and contractor certification programs. 200+ roofing-specific exhibitors.</div>
+        <a href="#" class="event-link">Register →</a>
+      </div>
+    </div>
+
+    <div class="event-card">
+      <span class="event-tag tag-edu">Continuing Ed</span>
+      <div class="event-date-block" style="background:#1E3A5F;">
+        <span class="event-month">JUN</span>
+        <span class="event-day">10</span>
+        <span class="event-year">'25</span>
+      </div>
+      <div class="event-body">
+        <div class="event-name">FL Contractor License Renewal Summit</div>
+        <div class="event-location">📍 Virtual + Jacksonville Marriott</div>
+        <div class="event-desc">Earn all 14 required renewal CEUs in one weekend. Includes wind mitigation, business practices, workers' comp, and FL law updates.</div>
+        <a href="#" class="event-link">Enroll →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- RESOURCES -->
+<section id="resources" class="fade-up">
+  <div class="section-label">// Quick Access</div>
+  <h2 class="section-title">CONTRACTOR RESOURCES</h2>
+  <p class="section-sub">Everything you need to stay compliant, competitive, and connected in the Florida market.</p>
+
+  <div class="resources-grid">
+    <a href="https://www.myfloridalicense.com" target="_blank" class="resource-card">
+      <span class="resource-icon">🪪</span>
+      <div class="resource-title">License Lookup & Renewal</div>
+      <div class="resource-desc">Verify, renew, or apply for a Florida contractor license through the DBPR portal. Check CE hours and license status instantly.</div>
+    </a>
+    <a href="https://floridabuilding.org" target="_blank" class="resource-card">
+      <span class="resource-icon">📋</span>
+      <div class="resource-title">Florida Building Code</div>
+      <div class="resource-desc">Access the 8th Edition Florida Building Code, searchable by section. Includes residential, commercial, energy, and accessibility codes.</div>
+    </a>
+    <a href="#" class="resource-card">
+      <span class="resource-icon">🌀</span>
+      <div class="resource-title">Hurricane Compliance Center</div>
+      <div class="resource-desc">Wind mitigation requirements, impact window specs, Florida Product Approvals, and storm prep resources for contractors statewide.</div>
+    </a>
+    <a href="#" class="resource-card">
+      <span class="resource-icon">📄</span>
+      <div class="resource-title">Permit Lookup by County</div>
+      <div class="resource-desc">Direct links to all 67 Florida county building departments. Pull permit status, apply for permits, and submit inspections online.</div>
+    </a>
+    <a href="https://www.sunbiz.org" target="_blank" class="resource-card">
+      <span class="resource-icon">🏢</span>
+      <div class="resource-title">Business Registration (Sunbiz)</div>
+      <div class="resource-desc">Register your contracting company, check entity status, file annual reports, and look up any Florida business on Sunbiz.org.</div>
+    </a>
+    <a href="#" class="resource-card">
+      <span class="resource-icon">⚖️</span>
+      <div class="resource-title">Lien Law &amp; Legal Resources</div>
+      <div class="resource-desc">Florida's construction lien law can make or break your business. Templates, guides, and attorney referrals for payment disputes and mechanic's liens.</div>
+    </a>
+    <a href="#" class="resource-card">
+      <span class="resource-icon">🛡️</span>
+      <div class="resource-title">Insurance &amp; Bonding Guide</div>
+      <div class="resource-desc">Florida minimum insurance requirements for CGC and CCC licenses, workers' comp rules, and recommended coverage by project type.</div>
+    </a>
+    <a href="#" class="resource-card">
+      <span class="resource-icon">🔨</span>
+      <div class="resource-title">Subcontractor Directory</div>
+      <div class="resource-desc">Find licensed specialty subs by trade and county. Electricians, plumbers, HVAC, roofers, and more, all with verified FL licenses.</div>
+    </a>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ASSOCIATIONS -->
+<section id="associations" class="fade-up">
+  <div class="section-label">// Stay Connected</div>
+  <h2 class="section-title">INDUSTRY ASSOCIATIONS</h2>
+  <p class="section-sub">The organizations fighting for Florida contractors. Join to access events, lobbying updates, member discounts, and more.</p>
+
+  <div class="assoc-grid">
+    <a href="https://www.agcfla.com" target="_blank" class="assoc-card">
+      <div class="assoc-abbr">AGC</div>
+      <div>
+        <div class="assoc-name">Associated General Contractors of Florida</div>
+        <div class="assoc-desc">Florida's premier GC association. Advocacy, education, networking events, and member bid boards across all major markets.</div>
+      </div>
+    </a>
+    <a href="https://www.abc-fc.org" target="_blank" class="assoc-card">
+      <div class="assoc-abbr">ABC</div>
+      <div>
+        <div class="assoc-name">Associated Builders & Contractors — Florida</div>
+        <div class="assoc-desc">Merit shop advocacy, workforce development, NCCER training, and chapter events in Tampa Bay, Orlando, and South Florida.</div>
+      </div>
+    </a>
+    <a href="https://www.floridahba.com" target="_blank" class="assoc-card">
+      <div class="assoc-abbr">FBA</div>
+      <div>
+        <div class="assoc-name">Florida Home Builders Association</div>
+        <div class="assoc-desc">Residential builder advocacy, code testimony, Parade of Homes events, and legislative updates for home builders statewide.</div>
+      </div>
+    </a>
+    <a href="https://www.frca.org" target="_blank" class="assoc-card">
+      <div class="assoc-abbr">FRCA</div>
+      <div>
+        <div class="assoc-name">Florida Roofing & Sheet Metal Contractors Assoc.</div>
+        <div class="assoc-desc">The only statewide roofing trade association. Includes licensing support, expo access, and hurricane compliance advocacy.</div>
+      </div>
+    </a>
+    <a href="#" class="assoc-card">
+      <div class="assoc-abbr">FCEA</div>
+      <div>
+        <div class="assoc-name">FL Contractors & Engineers Association</div>
+        <div class="assoc-desc">Heavy/civil contractor advocacy, DOT bidding resources, and statewide infrastructure project pipeline updates.</div>
+      </div>
+    </a>
+    <a href="#" class="assoc-card">
+      <div class="assoc-abbr">SMPS</div>
+      <div>
+        <div class="assoc-name">Society for Marketing Professional Services — FL</div>
+        <div class="assoc-desc">For A/E/C marketing and business development pros. Florida chapters in Miami, Tampa, and Orlando with monthly events.</div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- LICENSING -->
+<section id="licensing" class="fade-up">
+  <div class="section-label">// DBPR Compliance</div>
+  <h2 class="section-title">LICENSING ROADMAP</h2>
+  <p class="section-sub">Getting or renewing your Florida contractor license doesn't have to be a nightmare. Here's the straight path.</p>
+
+  <div class="lic-grid">
+    <div class="lic-item">
+      <div class="lic-step">01</div>
+      <div class="lic-title">Choose Your License Type</div>
+      <div class="lic-desc">Florida has multiple contractor license categories: Certified General Contractor (CGC), Certified Building Contractor (CBC), Certified Residential Contractor (CRC), and over 20 specialty categories from electrical to plumbing to roofing.</div>
+    </div>
+    <div class="lic-item">
+      <div class="lic-step">02</div>
+      <div class="lic-title">Meet the Experience & Education Requirements</div>
+      <div class="lic-desc">Most licenses require 4 years of industry experience (with at least 1 as a supervisor), proof of financial responsibility, and a passing score on the contractor exam through Prometric.</div>
+    </div>
+    <div class="lic-item">
+      <div class="lic-step">03</div>
+      <div class="lic-title">Pass the State Exam</div>
+      <div class="lic-desc">The Florida CGC exam covers project management, Florida law, estimating, and safety. Prometric administers it year-round at locations across the state. Score of 70% required to pass.</div>
+    </div>
+    <div class="lic-item">
+      <div class="lic-step">04</div>
+      <div class="lic-title">Apply Through DBPR</div>
+      <div class="lic-desc">Submit your application, fees, proof of insurance, and exam scores through the DBPR online portal at myfloridalicense.com. Processing typically takes 30-90 days.</div>
+    </div>
+    <div class="lic-item">
+      <div class="lic-step">05</div>
+      <div class="lic-title">Renew Every Two Years</div>
+      <div class="lic-desc">Florida contractor licenses renew on a biennial cycle ending August 31 of odd years. Requires 14 hours of continuing education, including 1 hr wind mitigation and 1 hr workplace safety.</div>
+    </div>
+    <div class="lic-item">
+      <div class="lic-step">06</div>
+      <div class="lic-title">Qualify Your Business Entity</div>
+      <div class="lic-desc">Individual licenses must be qualified to a business entity with DBPR. Required for pulling permits. If you change your business or your qualifier leaves, update within 30 days or risk violations.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TRAINING -->
+<section id="training" class="fade-up">
+  <div class="section-label">// Education</div>
+  <h2 class="section-title">TRAINING &amp; CONTINUING ED</h2>
+  <p class="section-sub">DBPR-approved providers and exam prep resources for Florida licensed contractors.</p>
+
+  <table class="training-table">
+    <thead>
+      <tr>
+        <th>Provider</th>
+        <th>Type</th>
+        <th>Hours</th>
+        <th>Format</th>
+        <th>Cost</th>
+        <th>Link</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="td-provider">Florida Contractors Institute</td>
+        <td class="td-type">CE Package</td>
+        <td>14 hrs</td>
+        <td>Online / Self-Paced</td>
+        <td class="td-cost">$89</td>
+        <td class="td-link"><a href="#">Visit →</a></td>
+      </tr>
+      <tr>
+        <td class="td-provider">Contractors Continuing Ed</td>
+        <td class="td-type">CE Package</td>
+        <td>14 hrs</td>
+        <td>Live Seminar + Online</td>
+        <td class="td-cost">$129</td>
+        <td class="td-link"><a href="#">Visit →</a></td>
+      </tr>
+      <tr>
+        <td class="td-provider">Prometric / Pearson VUE</td>
+        <td class="td-type">State Exam</td>
+        <td>—</td>
+        <td>In-Person Test Center</td>
+        <td class="td-cost">$195</td>
+        <td class="td-link"><a href="#">Schedule →</a></td>
+      </tr>
+      <tr>
+        <td class="td-provider">ConstructionABC.com</td>
+        <td class="td-type">Exam Prep</td>
+        <td>Self-paced</td>
+        <td>Online</td>
+        <td class="td-cost">$249</td>
+        <td class="td-link"><a href="#">Visit →</a></td>
+      </tr>
+      <tr>
+        <td class="td-provider">NCCER (via ABC Florida)</td>
+        <td class="td-type">Craft Training</td>
+        <td>Varies</td>
+        <td>Classroom / Hybrid</td>
+        <td class="td-cost">Free–$400</td>
+        <td class="td-link"><a href="#">Enroll →</a></td>
+      </tr>
+      <tr>
+        <td class="td-provider">Florida Building Commission</td>
+        <td class="td-type">Code Update</td>
+        <td>2 hrs</td>
+        <td>Online (Free)</td>
+        <td class="td-cost">Free</td>
+        <td class="td-link"><a href="#">Access →</a></td>
+      </tr>
+      <tr>
+        <td class="td-provider">OSHA Outreach Florida</td>
+        <td class="td-type">Safety</td>
+        <td>10 / 30 hr</td>
+        <td>Online + In-Person</td>
+        <td class="td-cost">$59–$189</td>
+        <td class="td-link"><a href="#">Enroll →</a></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<div class="divider"></div>
+
+<!-- BIDS & JOBS -->
+<section id="bids" class="fade-up">
+  <div class="section-label">// Open Opportunities</div>
+  <h2 class="section-title">BIDS &amp; JOB BOARD</h2>
+  <p class="section-sub">Active RFPs, public project bids, and subcontractor opportunities across Florida.</p>
+
+  <div class="bid-grid">
+    <div class="bid-card">
+      <div class="bid-header">
+        <div class="bid-title">Orange County Schools Renovation — 14 Campuses</div>
+        <div class="bid-value">$42M</div>
+      </div>
+      <div class="bid-meta">📍 Orlando, FL &nbsp;·&nbsp; Due: Apr 22, 2025 &nbsp;·&nbsp; Owner: OCPS</div>
+      <div class="bid-tags">
+        <span class="bid-tag">Commercial</span>
+        <span class="bid-tag">Public</span>
+        <span class="bid-tag">GC Bid</span>
+      </div>
+    </div>
+
+    <div class="bid-card">
+      <div class="bid-header">
+        <div class="bid-title">Miami Beach Stormwater Infrastructure Phase III</div>
+        <div class="bid-value">$18M</div>
+      </div>
+      <div class="bid-meta">📍 Miami Beach, FL &nbsp;·&nbsp; Due: May 5, 2025 &nbsp;·&nbsp; Owner: City of MB</div>
+      <div class="bid-tags">
+        <span class="bid-tag">Civil</span>
+        <span class="bid-tag">Municipal</span>
+        <span class="bid-tag">DBE Req.</span>
+      </div>
+    </div>
+
+    <div class="bid-card">
+      <div class="bid-header">
+        <div class="bid-title">Tampa Waterfront Mixed-Use — Subcontractors Needed</div>
+        <div class="bid-value">$6M+</div>
+      </div>
+      <div class="bid-meta">📍 Tampa, FL &nbsp;·&nbsp; Open Until Filled &nbsp;·&nbsp; GC: Balfour Beatty</div>
+      <div class="bid-tags">
+        <span class="bid-tag">Concrete</span>
+        <span class="bid-tag">MEP</span>
+        <span class="bid-tag">Drywall</span>
+        <span class="bid-tag">Sub Bid</span>
+      </div>
+    </div>
+
+    <div class="bid-card">
+      <div class="bid-header">
+        <div class="bid-title">I-4 Beyond the Ultimate — Package 5 MEP Subs</div>
+        <div class="bid-value">$2–8M</div>
+      </div>
+      <div class="bid-meta">📍 Seminole County, FL &nbsp;·&nbsp; Due: Apr 30, 2025 &nbsp;·&nbsp; FDOT</div>
+      <div class="bid-tags">
+        <span class="bid-tag">FDOT</span>
+        <span class="bid-tag">Electrical</span>
+        <span class="bid-tag">Civil</span>
+      </div>
+    </div>
+
+    <div class="bid-card">
+      <div class="bid-header">
+        <div class="bid-title">Broward Health — Medical Office Building</div>
+        <div class="bid-value">$31M</div>
+      </div>
+      <div class="bid-meta">📍 Fort Lauderdale, FL &nbsp;·&nbsp; Due: May 14, 2025 &nbsp;·&nbsp; Broward Health</div>
+      <div class="bid-tags">
+        <span class="bid-tag">Healthcare</span>
+        <span class="bid-tag">Commercial</span>
+        <span class="bid-tag">GC Bid</span>
+      </div>
+    </div>
+
+    <div class="bid-card">
+      <div class="bid-header">
+        <div class="bid-title">Jacksonville Port Expansion — Site Work Package</div>
+        <div class="bid-value">$11M</div>
+      </div>
+      <div class="bid-meta">📍 Jacksonville, FL &nbsp;·&nbsp; Due: May 20, 2025 &nbsp;·&nbsp; JAXPORT</div>
+      <div class="bid-tags">
+        <span class="bid-tag">Heavy Civil</span>
+        <span class="bid-tag">Marine</span>
+        <span class="bid-tag">Public</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section id="news" class="fade-up">
+  <div class="section-label">// Industry News</div>
+  <h2 class="section-title">LATEST FROM THE FIELD</h2>
+  <p class="section-sub">What's happening in Florida construction, code updates, and the business of building.</p>
+
+  <div class="news-grid">
+    <div class="news-featured">
+      <div class="news-featured-img">🏗️</div>
+      <div class="news-body">
+        <div class="news-cat">// Building Code</div>
+        <div class="news-headline">Florida Adopts 8th Edition Building Code — What Every GC Needs to Know Before June</div>
+        <div class="news-excerpt">The Florida Building Commission finalized the 8th Edition Florida Building Code earlier this year, with major changes to structural, roofing, and energy requirements. Here's a breakdown of what changes go into effect, what grandfathered projects are protected, and what new inspections you can expect starting this summer.</div>
+        <div class="news-date">March 15, 2025 &nbsp;·&nbsp; Florida Building Commission</div>
+      </div>
+    </div>
+
+    <div class="news-list">
+      <div class="news-item">
+        <div class="news-item-cat">// Insurance</div>
+        <div class="news-item-title">FL Workers' Comp Rates Drop 4.2% — What It Means for Your Overhead</div>
+        <div class="news-item-date">Mar 10, 2025</div>
+      </div>
+      <div class="news-item">
+        <div class="news-item-cat">// Workforce</div>
+        <div class="news-item-title">Florida Launches New Skilled Trades High School Pathway Program</div>
+        <div class="news-item-date">Feb 28, 2025</div>
+      </div>
+      <div class="news-item">
+        <div class="news-item-cat">// Licensing</div>
+        <div class="news-item-title">DBPR Cracks Down on Unlicensed Contractors Post-Hurricane — 200+ Citations</div>
+        <div class="news-item-date">Feb 19, 2025</div>
+      </div>
+      <div class="news-item">
+        <div class="news-item-cat">// Market</div>
+        <div class="news-item-title">South Florida Construction Starts Up 18% YoY Despite Material Cost Pressure</div>
+        <div class="news-item-date">Feb 12, 2025</div>
+      </div>
+      <div class="news-item">
+        <div class="news-item-cat">// Technology</div>
+        <div class="news-item-title">AI in Construction: How FL Contractors Are Using Tech to Win More Bids</div>
+        <div class="news-item-date">Jan 30, 2025</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section id="newsletter">
+  <div class="section-label">// Stay in the Loop</div>
+  <h2 class="section-title">GET THE WEEKLY ROUNDUP</h2>
+  <p class="section-sub">Events, bids, licensing deadlines, and Florida construction news — straight to your inbox every Monday morning.</p>
+  <div class="nl-form">
+    <input class="nl-input" type="email" placeholder="your@email.com">
+    <button class="nl-btn">Subscribe</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand-logo"><span>FL</span> CONTRACTOR HUB</div>
+      <div class="footer-tagline">The independent resource for Florida general contractors, specialty contractors, builders, and trades professionals. Not affiliated with DBPR or any state agency.</div>
+    </div>
+    <div>
+      <div class="footer-col-title">Resources</div>
+      <ul class="footer-links">
+        <li><a href="#">License Lookup</a></li>
+        <li><a href="#">Building Code</a></li>
+        <li><a href="#">Permit Finder</a></li>
+        <li><a href="#">Lien Law Guide</a></li>
+        <li><a href="#">Insurance Requirements</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Community</div>
+      <ul class="footer-links">
+        <li><a href="#">Events Calendar</a></li>
+        <li><a href="#">Bid Board</a></li>
+        <li><a href="#">Subcontractor Directory</a></li>
+        <li><a href="#">Associations</a></li>
+        <li><a href="#">Submit an Event</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Education</div>
+      <ul class="footer-links">
+        <li><a href="#">CE Providers</a></li>
+        <li><a href="#">Exam Prep</a></li>
+        <li><a href="#">OSHA Training</a></li>
+        <li><a href="#">Code Updates</a></li>
+        <li><a href="#">Licensing Roadmap</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Florida Contractor Hub. Independent resource. Not affiliated with DBPR.</span>
+    <span>Built for the Sunshine State Trades 🔨</span>
+  </div>
+</footer>
+
+<script>
+  // Filter pills
+  document.querySelectorAll('.pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      pill.closest('.filter-pills').querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+    });
+  });
+
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Newsletter form
+  document.querySelector('.nl-btn').addEventListener('click', () => {
+    const input = document.querySelector('.nl-input');
+    if (input.value.includes('@')) {
+      input.value = '✓ You\'re subscribed!';
+      input.style.color = 'white';
+      input.style.fontWeight = '600';
+    }
+  });
+
+  // Ticker duplicate for seamless loop
+  const inner = document.querySelector('.ticker-inner');
+  inner.innerHTML += inner.innerHTML;
+</script>
+</body>
+</html>
